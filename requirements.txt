@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+jinja2>=3.1.6,<4
+python-multipart>=0.0.20,<1
+python-dotenv>=1.0,<2
+openpyxl>=3.1.5,<4
+defusedxml>=0.7.1,<1
+httpx>=0.28,<1
+itsdangerous>=2.2,<3
+svix>=1.60,<2
+pytest>=8,<10
+google-auth[requests]>=2.40,<3

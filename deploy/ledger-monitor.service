@@ -1,0 +1,17 @@
+[Unit]
+Description=Check Ledger web and worker readiness
+After=ledger-web.service ledger-worker.service
+
+[Service]
+Type=oneshot
+User=ledger
+Group=ledger
+WorkingDirectory=/opt/ledger
+Environment=LEDGER_ENV_FILE=/etc/ledger/.env
+Environment=DATA_DIR=/var/lib/ledger
+Environment=UPLOAD_DIR=/var/lib/ledger/uploads
+ExecStart=/opt/ledger/.venv/bin/python -m tools.monitor
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

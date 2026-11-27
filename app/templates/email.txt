@@ -1,0 +1,33 @@
+LEDGER | SALES PERFORMANCE
+{{period}} | {{r.currency}}
+
+Your sales report is ready.
+Source: {{job.filename}}
+{{r.rows}} source rows analyzed.
+
+KEY FIGURES
+{% for key in ['revenue','cost','profit','margin_percent'] %}{{metric_label(key)}}: {{metric_value(key)}}{{' '+r.currency if key!='margin_percent' else ''}}
+{% endfor %}
+Gross profit excludes operating expenses unless included in source costs.
+{% if r.observations %}
+WORTH A CLOSER LOOK
+{% for item in r.observations %}- {{item}}
+{% endfor %}{% endif %}
+{% if r.narrative %}AI-ASSISTED COMMENTARY
+{% for item in r.narrative %}- {{item.text}} ({{metric_label(item.metric)}}: {{metric_value(item.metric)}})
+{% endfor %}Suggested reviews do not establish a cause.
+{% else %}AI commentary is unavailable. Figures were calculated directly from the workbook.
+{% endif %}
+LEADING PRODUCTS BY REVENUE ({{r.currency}})
+{% for row in r.products[:3] %}{{row.name}}: revenue {{row.revenue|money}}; gross profit {{row.profit|money}}
+{% endfor %}
+{% if report_url %}View full sales report: {{report_url}}
+Sign in with the account that created this report.
+{% else %}Open your Ledger workspace for the full report.
+{% endif %}
+DATA NOTES
+{% for warning in r.warnings %}- {{warning}}
+{% endfor %}
+Ledger Reports
+Generated from your uploaded workbook. Keep the source file for your records.
+This report contains business information. Share only with authorized recipients.

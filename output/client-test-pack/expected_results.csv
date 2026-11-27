@@ -1,0 +1,27 @@
+﻿case,expected,rows,revenue,cost,profit,units,margin_percent,average_order_value,expected_error_contains,expected_warning_contains,notes
+01_historical_01_valid,pass,4,430.00,290.00,140.00,95.00,32.56,107.50,,,Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.
+02_historical_02_valid,pass,4,600.00,350.00,250.00,95.00,41.67,150.00,,,Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.
+03_historical_03_valid,pass,4,320.00,200.00,120.00,95.00,37.50,80.00,,,Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.
+04_historical_04_valid,pass,4,800.00,440.00,360.00,95.00,45.00,200.00,,,Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.
+05_historical_05_valid,pass,4,500.00,300.00,200.00,95.00,40.00,125.00,,,Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.
+06_empty_sheet,reject,,,,,,,,No data rows,,"Headers only: must reject, not produce zero-valued success."
+07_missing_cost,reject,,,,,,,,Missing column: Cost,,
+08_extra_columns,pass,4,430.00,290.00,140.00,95.00,32.56,107.50,,,Extra columns are ignored; KPIs must equal January.
+09_wrong_date,reject,,,,,,,,use Excel dates,,
+10_duplicate_rows,pass,5,530.00,350.00,180.00,105.00,33.96,132.50,,duplicate-looking,Duplicate is retained: totals increase; AOV still uses four distinct orders.
+11_negative_returns,pass,3,90.00,63.00,27.00,9.00,30.00,30.00,,,Return reverses revenue and cost. Loss product must be flagged for negative gross profit.
+12_blank_required_cost,reject,,,,,,,,cost must be a finite number,,
+13_french_headers,reject,,,,,,,,Missing column: Product,,Rejected by the current English profile; valid French support requires explicit column mapping.
+14_wrong_sheet,reject,,,,,,,,Required sheet: Sales,,CSV cannot represent sheet names; its CSV copy cannot reproduce this defect.
+15_text_in_numeric_column,reject,,,,,,,,revenue must be a finite number,,
+16_zero_revenue,pass,1,0.00,20.00,-20.00,1.00,,0.00,,,"Gross margin is unavailable, gross profit is -20.00; no divide-by-zero error."
+17_optional_columns_absent,pass,4,430.00,290.00,140.00,,32.56,,,no order IDs,Units and AOV unavailable; core totals remain correct.
+18_monthly_drop,pass,8,920.00,550.00,370.00,190.00,40.22,115.00,,,"Default profile: no comparison because complete_months is empty. With supplied profile, March revenue falls 46.67% versus February. This is monthly total revenue, NOT weekly product revenue."
+19_load_batch_1,pass,4,430.00,290.00,140.00,95.00,32.56,107.50,,,Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.
+19_load_batch_2,pass,4,600.00,350.00,250.00,95.00,41.67,150.00,,,Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.
+19_load_batch_3,pass,4,320.00,200.00,120.00,95.00,37.50,80.00,,,Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.
+19_load_batch_4,pass,4,800.00,440.00,360.00,95.00,45.00,200.00,,,Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.
+20_large_100000_rows,pass,100000,1000000.00,600000.00,400000.00,100000.00,40.00,10.00,,,"At the accepted row limit. Revenue 1,000,000; cost 600,000; gross profit 400,000."
+21_too_many_rows_100001,reject,,,,,,,,"Maximum 100,000 data rows",,Row-limit rejection; file size remains below 10 MB.
+22_corrupted_file,reject,,,,,,,,not a readable .xlsx,,Intentionally unopenable; no equivalent structured CSV.
+23_over_10mb,upload_reject,,,,,,,,Maximum file size,,"Valid XLSX archive padded beyond 10 MB. Reject at upload, before processing."

@@ -1,0 +1,25 @@
+[Unit]
+Description=Ledger Next.js frontend
+After=network-online.target ledger-web.service
+Wants=network-online.target ledger-web.service
+
+[Service]
+Type=simple
+User=ledger
+Group=ledger
+WorkingDirectory=/opt/ledger/frontend
+Environment=NODE_ENV=production
+Environment=BACKEND_URL=http://127.0.0.1:8000
+ExecStart=/usr/bin/node /opt/ledger/frontend/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ledger/frontend/.next/cache
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

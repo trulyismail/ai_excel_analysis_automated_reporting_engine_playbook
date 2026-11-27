@@ -1,0 +1,4 @@
+{% macro revenue_chart(chart,currency) %}
+{% if chart %}<div class="chart-legend"><span class="legend-dot"></span>Revenue <span class="muted">{{currency}} &middot; by month</span></div><div class="bar-chart" role="img" aria-label="Monthly revenue chart. Exact figures are in the full report.">{% for bar in chart %}<div class="bar-column"><div class="bar-track"><div class="bar {{'negative' if bar.negative}}" style="height:{{bar.height}}%" title="{{bar.label}}: {{bar.value|number}} {{currency}}"></div></div><span>{{bar.label[5:]}}/{{bar.label[2:4]}}</span></div>{% endfor %}</div>{% else %}<div class="empty-state"><div class="empty-symbol">&#8599;</div><h3>Your data, in perspective.</h3><p>Upload a workbook to see its monthly revenue pattern here.</p></div>{% endif %}
+{% endmacro %}
+{% macro status(value) %}<span class="status status-{{value}}"><i></i>{{value|replace('_',' ')|capitalize}}</span>{% endmacro %}

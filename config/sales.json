@@ -1,0 +1,5 @@
+{
+ "name":"Fictional sales pilot", "sheet":"Sales", "header_row":1,
+ "columns":{"date":"Date","product":"Product","revenue":"Revenue","cost":"Cost","quantity":"Quantity","order_id":"Order ID"},
+ "complete_months":[], "change_threshold_percent":"20"
+}

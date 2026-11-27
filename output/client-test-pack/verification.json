@@ -1,0 +1,115 @@
+[
+  {
+    "case": "01_historical_01_valid",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "02_historical_02_valid",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "03_historical_03_valid",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "04_historical_04_valid",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "05_historical_05_valid",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "06_empty_sheet",
+    "check": "expected rejection verified",
+    "observed": "No data rows found."
+  },
+  {
+    "case": "07_missing_cost",
+    "check": "expected rejection verified",
+    "observed": "Missing column: Cost"
+  },
+  {
+    "case": "08_extra_columns",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "09_wrong_date",
+    "check": "expected rejection verified",
+    "observed": "Row 2: use Excel dates or YYYY-MM-DD."
+  },
+  {
+    "case": "10_duplicate_rows",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "11_negative_returns",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "12_blank_required_cost",
+    "check": "expected rejection verified",
+    "observed": "Row 3: cost must be a finite number."
+  },
+  {
+    "case": "13_french_headers",
+    "check": "expected rejection verified",
+    "observed": "Missing column: Product"
+  },
+  {
+    "case": "14_wrong_sheet",
+    "check": "expected rejection verified",
+    "observed": "Required sheet: Sales"
+  },
+  {
+    "case": "15_text_in_numeric_column",
+    "check": "expected rejection verified",
+    "observed": "Row 2: revenue must be a finite number."
+  },
+  {
+    "case": "16_zero_revenue",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "17_optional_columns_absent",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "18_monthly_drop",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "19_load_batch_1",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "19_load_batch_2",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "19_load_batch_3",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "19_load_batch_4",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "20_large_100000_rows",
+    "check": "all KPI totals verified against independent Fraction oracle"
+  },
+  {
+    "case": "21_too_many_rows_100001",
+    "check": "expected rejection verified",
+    "observed": "Maximum 100,000 data rows supported."
+  },
+  {
+    "case": "22_corrupted_file",
+    "check": "expected rejection verified",
+    "observed": "This is not a readable .xlsx workbook."
+  },
+  {
+    "case": "23_over_10mb",
+    "check": "size guard fixture verified"
+  }
+]

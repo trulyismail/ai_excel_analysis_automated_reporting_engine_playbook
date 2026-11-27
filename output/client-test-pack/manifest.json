@@ -1,0 +1,377 @@
+[
+  {
+    "case": "01_historical_01_valid",
+    "xlsx": "xlsx/01_historical_01_valid.xlsx",
+    "csv": "csv/01_historical_01_valid.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "430.00",
+      "cost": "290.00",
+      "profit": "140.00",
+      "units": "95.00",
+      "margin_percent": "32.56",
+      "average_order_value": "107.50"
+    }
+  },
+  {
+    "case": "02_historical_02_valid",
+    "xlsx": "xlsx/02_historical_02_valid.xlsx",
+    "csv": "csv/02_historical_02_valid.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "600.00",
+      "cost": "350.00",
+      "profit": "250.00",
+      "units": "95.00",
+      "margin_percent": "41.67",
+      "average_order_value": "150.00"
+    }
+  },
+  {
+    "case": "03_historical_03_valid",
+    "xlsx": "xlsx/03_historical_03_valid.xlsx",
+    "csv": "csv/03_historical_03_valid.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "320.00",
+      "cost": "200.00",
+      "profit": "120.00",
+      "units": "95.00",
+      "margin_percent": "37.50",
+      "average_order_value": "80.00"
+    }
+  },
+  {
+    "case": "04_historical_04_valid",
+    "xlsx": "xlsx/04_historical_04_valid.xlsx",
+    "csv": "csv/04_historical_04_valid.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "800.00",
+      "cost": "440.00",
+      "profit": "360.00",
+      "units": "95.00",
+      "margin_percent": "45.00",
+      "average_order_value": "200.00"
+    }
+  },
+  {
+    "case": "05_historical_05_valid",
+    "xlsx": "xlsx/05_historical_05_valid.xlsx",
+    "csv": "csv/05_historical_05_valid.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Fictional complete monthly sales for accuracy testing. Do not mistake transaction date coverage for confirmed period completeness.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "500.00",
+      "cost": "300.00",
+      "profit": "200.00",
+      "units": "95.00",
+      "margin_percent": "40.00",
+      "average_order_value": "125.00"
+    }
+  },
+  {
+    "case": "06_empty_sheet",
+    "xlsx": "xlsx/06_empty_sheet.xlsx",
+    "csv": "csv/06_empty_sheet.csv",
+    "expected": "reject",
+    "expected_error_contains": "No data rows",
+    "expected_warning_contains": "",
+    "notes": "Headers only: must reject, not produce zero-valued success."
+  },
+  {
+    "case": "07_missing_cost",
+    "xlsx": "xlsx/07_missing_cost.xlsx",
+    "csv": "csv/07_missing_cost.csv",
+    "expected": "reject",
+    "expected_error_contains": "Missing column: Cost",
+    "expected_warning_contains": "",
+    "notes": ""
+  },
+  {
+    "case": "08_extra_columns",
+    "xlsx": "xlsx/08_extra_columns.xlsx",
+    "csv": "csv/08_extra_columns.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Extra columns are ignored; KPIs must equal January.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "430.00",
+      "cost": "290.00",
+      "profit": "140.00",
+      "units": "95.00",
+      "margin_percent": "32.56",
+      "average_order_value": "107.50"
+    }
+  },
+  {
+    "case": "09_wrong_date",
+    "xlsx": "xlsx/09_wrong_date.xlsx",
+    "csv": "csv/09_wrong_date.csv",
+    "expected": "reject",
+    "expected_error_contains": "use Excel dates",
+    "expected_warning_contains": "",
+    "notes": ""
+  },
+  {
+    "case": "10_duplicate_rows",
+    "xlsx": "xlsx/10_duplicate_rows.xlsx",
+    "csv": "csv/10_duplicate_rows.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "duplicate-looking",
+    "notes": "Duplicate is retained: totals increase; AOV still uses four distinct orders.",
+    "rows": 5,
+    "metrics": {
+      "revenue": "530.00",
+      "cost": "350.00",
+      "profit": "180.00",
+      "units": "105.00",
+      "margin_percent": "33.96",
+      "average_order_value": "132.50"
+    }
+  },
+  {
+    "case": "11_negative_returns",
+    "xlsx": "xlsx/11_negative_returns.xlsx",
+    "csv": "csv/11_negative_returns.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Return reverses revenue and cost. Loss product must be flagged for negative gross profit.",
+    "rows": 3,
+    "metrics": {
+      "revenue": "90.00",
+      "cost": "63.00",
+      "profit": "27.00",
+      "units": "9.00",
+      "margin_percent": "30.00",
+      "average_order_value": "30.00"
+    }
+  },
+  {
+    "case": "12_blank_required_cost",
+    "xlsx": "xlsx/12_blank_required_cost.xlsx",
+    "csv": "csv/12_blank_required_cost.csv",
+    "expected": "reject",
+    "expected_error_contains": "cost must be a finite number",
+    "expected_warning_contains": "",
+    "notes": ""
+  },
+  {
+    "case": "13_french_headers",
+    "xlsx": "xlsx/13_french_headers.xlsx",
+    "csv": "csv/13_french_headers.csv",
+    "expected": "reject",
+    "expected_error_contains": "Missing column: Product",
+    "expected_warning_contains": "",
+    "notes": "Rejected by the current English profile; valid French support requires explicit column mapping."
+  },
+  {
+    "case": "14_wrong_sheet",
+    "xlsx": "xlsx/14_wrong_sheet.xlsx",
+    "csv": "csv/14_wrong_sheet.csv",
+    "expected": "reject",
+    "expected_error_contains": "Required sheet: Sales",
+    "expected_warning_contains": "",
+    "notes": "CSV cannot represent sheet names; its CSV copy cannot reproduce this defect."
+  },
+  {
+    "case": "15_text_in_numeric_column",
+    "xlsx": "xlsx/15_text_in_numeric_column.xlsx",
+    "csv": "csv/15_text_in_numeric_column.csv",
+    "expected": "reject",
+    "expected_error_contains": "revenue must be a finite number",
+    "expected_warning_contains": "",
+    "notes": ""
+  },
+  {
+    "case": "16_zero_revenue",
+    "xlsx": "xlsx/16_zero_revenue.xlsx",
+    "csv": "csv/16_zero_revenue.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Gross margin is unavailable, gross profit is -20.00; no divide-by-zero error.",
+    "rows": 1,
+    "metrics": {
+      "revenue": "0.00",
+      "cost": "20.00",
+      "profit": "-20.00",
+      "units": "1.00",
+      "margin_percent": null,
+      "average_order_value": "0.00"
+    }
+  },
+  {
+    "case": "17_optional_columns_absent",
+    "xlsx": "xlsx/17_optional_columns_absent.xlsx",
+    "csv": "csv/17_optional_columns_absent.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "no order IDs",
+    "notes": "Units and AOV unavailable; core totals remain correct.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "430.00",
+      "cost": "290.00",
+      "profit": "140.00",
+      "margin_percent": "32.56",
+      "average_order_value": null
+    }
+  },
+  {
+    "case": "18_monthly_drop",
+    "xlsx": "xlsx/18_monthly_drop.xlsx",
+    "csv": "csv/18_monthly_drop.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Default profile: no comparison because complete_months is empty. With supplied profile, March revenue falls 46.67% versus February. This is monthly total revenue, NOT weekly product revenue.",
+    "rows": 8,
+    "metrics": {
+      "revenue": "920.00",
+      "cost": "550.00",
+      "profit": "370.00",
+      "units": "190.00",
+      "margin_percent": "40.22",
+      "average_order_value": "115.00"
+    }
+  },
+  {
+    "case": "19_load_batch_1",
+    "xlsx": "xlsx/19_load_batch_1.xlsx",
+    "csv": "csv/19_load_batch_1.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "430.00",
+      "cost": "290.00",
+      "profit": "140.00",
+      "units": "95.00",
+      "margin_percent": "32.56",
+      "average_order_value": "107.50"
+    }
+  },
+  {
+    "case": "19_load_batch_2",
+    "xlsx": "xlsx/19_load_batch_2.xlsx",
+    "csv": "csv/19_load_batch_2.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "600.00",
+      "cost": "350.00",
+      "profit": "250.00",
+      "units": "95.00",
+      "margin_percent": "41.67",
+      "average_order_value": "150.00"
+    }
+  },
+  {
+    "case": "19_load_batch_3",
+    "xlsx": "xlsx/19_load_batch_3.xlsx",
+    "csv": "csv/19_load_batch_3.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "320.00",
+      "cost": "200.00",
+      "profit": "120.00",
+      "units": "95.00",
+      "margin_percent": "37.50",
+      "average_order_value": "80.00"
+    }
+  },
+  {
+    "case": "19_load_batch_4",
+    "xlsx": "xlsx/19_load_batch_4.xlsx",
+    "csv": "csv/19_load_batch_4.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "Submit four separate uploads quickly or in separate tabs to test the single-worker queue. Each creates its own report.",
+    "rows": 4,
+    "metrics": {
+      "revenue": "800.00",
+      "cost": "440.00",
+      "profit": "360.00",
+      "units": "95.00",
+      "margin_percent": "45.00",
+      "average_order_value": "200.00"
+    }
+  },
+  {
+    "case": "20_large_100000_rows",
+    "xlsx": "xlsx/20_large_100000_rows.xlsx",
+    "csv": "csv/20_large_100000_rows.csv",
+    "expected": "pass",
+    "expected_error_contains": "",
+    "expected_warning_contains": "",
+    "notes": "At the accepted row limit. Revenue 1,000,000; cost 600,000; gross profit 400,000.",
+    "rows": 100000,
+    "metrics": {
+      "revenue": "1000000.00",
+      "cost": "600000.00",
+      "profit": "400000.00",
+      "units": "100000.00",
+      "margin_percent": "40.00",
+      "average_order_value": "10.00"
+    }
+  },
+  {
+    "case": "21_too_many_rows_100001",
+    "xlsx": "xlsx/21_too_many_rows_100001.xlsx",
+    "csv": "csv/21_too_many_rows_100001.csv",
+    "expected": "reject",
+    "expected_error_contains": "Maximum 100,000 data rows",
+    "expected_warning_contains": "",
+    "notes": "Row-limit rejection; file size remains below 10 MB."
+  },
+  {
+    "case": "22_corrupted_file",
+    "xlsx": "xlsx/22_corrupted_file.xlsx",
+    "csv": "",
+    "expected": "reject",
+    "expected_error_contains": "not a readable .xlsx",
+    "notes": "Intentionally unopenable; no equivalent structured CSV."
+  },
+  {
+    "case": "23_over_10mb",
+    "xlsx": "xlsx/23_over_10mb.xlsx",
+    "csv": "",
+    "expected": "upload_reject",
+    "expected_error_contains": "Maximum file size",
+    "notes": "Valid XLSX archive padded beyond 10 MB. Reject at upload, before processing."
+  }
+]

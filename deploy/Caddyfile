@@ -1,0 +1,25 @@
+# Set LEDGER_DOMAIN and ACME_EMAIL in the Caddy systemd environment.
+{
+    email {$ACME_EMAIL}
+}
+
+{$LEDGER_DOMAIN} {
+    # 52 MiB = 50 MiB workbook plus multipart overhead. Keep aligned with .env.
+    request_body {
+        max_size 54525952
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "same-origin"
+        -Server
+    }
+    @backend path /api/* /auth/* /health/* /sample-workbook /jobs/*/report
+    handle @backend {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+    # Access logging intentionally disabled: OAuth callback query strings contain codes.
+}

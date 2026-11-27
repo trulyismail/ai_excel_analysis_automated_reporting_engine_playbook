@@ -1,0 +1,41 @@
+[Unit]
+Description=Ledger reporting background worker
+After=network-online.target ledger-web.service
+Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ledger
+Group=ledger
+WorkingDirectory=/opt/ledger
+Environment=LEDGER_ENV_FILE=/etc/ledger/.env
+Environment=APP_ENV=production
+Environment=COOKIE_SECURE=true
+Environment=DATA_DIR=/var/lib/ledger
+Environment=UPLOAD_DIR=/var/lib/ledger/uploads
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/ledger/.venv/bin/python -m app.worker
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+UMask=0077
+StateDirectory=ledger
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/ledger
+MemoryMax=2G
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

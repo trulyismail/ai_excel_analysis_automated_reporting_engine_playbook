@@ -1,0 +1,20 @@
+[Unit]
+Description=Ledger verified local database backup
+After=ledger-web.service
+
+[Service]
+Type=oneshot
+User=ledger
+Group=ledger
+WorkingDirectory=/opt/ledger
+Environment=LEDGER_ENV_FILE=/etc/ledger/.env
+Environment=DATA_DIR=/var/lib/ledger
+Environment=UPLOAD_DIR=/var/lib/ledger/uploads
+Environment=BACKUP_DIR=/var/backups/ledger
+ExecStart=/opt/ledger/.venv/bin/python -m tools.backup
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/ledger /var/backups/ledger

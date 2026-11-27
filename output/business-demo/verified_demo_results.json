@@ -1,0 +1,295 @@
+{
+  "fictional": true,
+  "rows": 20117,
+  "orders": 8480,
+  "products": 32,
+  "regions": 6,
+  "months": 12,
+  "return_lines": 490,
+  "duplicate_rows": 8,
+  "currency": "USD",
+  "verified_metrics": {
+    "revenue": "8100524.02",
+    "cost": "5863235.00",
+    "profit": "2237289.02",
+    "units": "50081.00",
+    "margin_percent": "27.62",
+    "average_order_value": "955.25"
+  },
+  "monthly_totals": [
+    {
+      "name": "2025-01",
+      "revenue": "560919.01",
+      "cost": "394311.30",
+      "profit": "166607.71"
+    },
+    {
+      "name": "2025-02",
+      "revenue": "550880.86",
+      "cost": "391555.60",
+      "profit": "159325.26"
+    },
+    {
+      "name": "2025-03",
+      "revenue": "635802.50",
+      "cost": "451248.30",
+      "profit": "184554.20"
+    },
+    {
+      "name": "2025-04",
+      "revenue": "593578.50",
+      "cost": "422091.90",
+      "profit": "171486.60"
+    },
+    {
+      "name": "2025-05",
+      "revenue": "659098.00",
+      "cost": "467436.80",
+      "profit": "191661.20"
+    },
+    {
+      "name": "2025-06",
+      "revenue": "653010.00",
+      "cost": "463040.30",
+      "profit": "189969.70"
+    },
+    {
+      "name": "2025-07",
+      "revenue": "353131.49",
+      "cost": "294673.00",
+      "profit": "58458.49"
+    },
+    {
+      "name": "2025-08",
+      "revenue": "618100.23",
+      "cost": "434656.20",
+      "profit": "183444.03"
+    },
+    {
+      "name": "2025-09",
+      "revenue": "750987.41",
+      "cost": "530772.90",
+      "profit": "220214.51"
+    },
+    {
+      "name": "2025-10",
+      "revenue": "787896.29",
+      "cost": "558402.40",
+      "profit": "229493.89"
+    },
+    {
+      "name": "2025-11",
+      "revenue": "992201.42",
+      "cost": "746518.90",
+      "profit": "245682.52"
+    },
+    {
+      "name": "2025-12",
+      "revenue": "944918.31",
+      "cost": "708527.40",
+      "profit": "236390.91"
+    }
+  ],
+  "product_totals": [
+    {
+      "name": "Business Laptop 16",
+      "revenue": "1669008.00",
+      "cost": "1332320.00",
+      "profit": "336688.00"
+    },
+    {
+      "name": "Business Laptop 14",
+      "revenue": "1388707.83",
+      "cost": "1099150.00",
+      "profit": "289557.83"
+    },
+    {
+      "name": "Meeting Table",
+      "revenue": "794595.15",
+      "cost": "534820.00",
+      "profit": "259775.15"
+    },
+    {
+      "name": "Standing Desk",
+      "revenue": "580345.50",
+      "cost": "387590.00",
+      "profit": "192755.50"
+    },
+    {
+      "name": "Tablet 10",
+      "revenue": "408688.15",
+      "cost": "304220.00",
+      "profit": "104468.15"
+    },
+    {
+      "name": "Monitor 27",
+      "revenue": "366328.80",
+      "cost": "269048.00",
+      "profit": "97280.80"
+    },
+    {
+      "name": "Laser Printer",
+      "revenue": "321897.15",
+      "cost": "251062.00",
+      "profit": "70835.15"
+    },
+    {
+      "name": "Ergonomic Chair",
+      "revenue": "320577.10",
+      "cost": "200640.00",
+      "profit": "119937.10"
+    },
+    {
+      "name": "Storage Cabinet",
+      "revenue": "248622.05",
+      "cost": "161676.00",
+      "profit": "86946.05"
+    },
+    {
+      "name": "Monitor 24",
+      "revenue": "222711.30",
+      "cost": "158865.00",
+      "profit": "63846.30"
+    },
+    {
+      "name": "Conference Speaker",
+      "revenue": "205478.45",
+      "cost": "133470.00",
+      "profit": "72008.45"
+    },
+    {
+      "name": "Noise Cancelling Headset",
+      "revenue": "182160.90",
+      "cost": "116128.00",
+      "profit": "66032.90"
+    },
+    {
+      "name": "USB-C Dock Pro",
+      "revenue": "164999.45",
+      "cost": "198660.00",
+      "profit": "-33660.55"
+    },
+    {
+      "name": "Portable SSD 1TB",
+      "revenue": "140867.10",
+      "cost": "104652.00",
+      "profit": "36215.10"
+    },
+    {
+      "name": "Visitor Chair",
+      "revenue": "130487.35",
+      "cost": "77763.00",
+      "profit": "52724.35"
+    },
+    {
+      "name": "Mechanical Keyboard",
+      "revenue": "129846.55",
+      "cost": "75840.00",
+      "profit": "54006.55"
+    },
+    {
+      "name": "Wi-Fi Router",
+      "revenue": "113669.15",
+      "cost": "73226.00",
+      "profit": "40443.15"
+    },
+    {
+      "name": "Whiteboard",
+      "revenue": "108895.80",
+      "cost": "58378.00",
+      "profit": "50517.80"
+    },
+    {
+      "name": "Printer Toner",
+      "revenue": "96568.95",
+      "cost": "59631.00",
+      "profit": "36937.95"
+    },
+    {
+      "name": "Webcam HD",
+      "revenue": "89402.70",
+      "cost": "50933.00",
+      "profit": "38469.70"
+    },
+    {
+      "name": "Laptop Stand",
+      "revenue": "62059.50",
+      "cost": "31248.00",
+      "profit": "30811.50"
+    },
+    {
+      "name": "Desk Lamp",
+      "revenue": "61417.20",
+      "cost": "30708.00",
+      "profit": "30709.20"
+    },
+    {
+      "name": "Copy Paper Case",
+      "revenue": "48423.06",
+      "cost": "42876.90",
+      "profit": "5546.16"
+    },
+    {
+      "name": "Footrest",
+      "revenue": "44022.65",
+      "cost": "21411.00",
+      "profit": "22611.65"
+    },
+    {
+      "name": "Desk Organizer",
+      "revenue": "36091.21",
+      "cost": "14467.00",
+      "profit": "21624.21"
+    },
+    {
+      "name": "Wireless Mouse",
+      "revenue": "34873.31",
+      "cost": "18912.50",
+      "profit": "15960.81"
+    },
+    {
+      "name": "Packing Tape Set",
+      "revenue": "24720.49",
+      "cost": "10744.00",
+      "profit": "13976.49"
+    },
+    {
+      "name": "Shipping Label Roll",
+      "revenue": "24692.61",
+      "cost": "11170.60",
+      "profit": "13522.01"
+    },
+    {
+      "name": "Notebook A5 Pack",
+      "revenue": "22254.35",
+      "cost": "9815.00",
+      "profit": "12439.35"
+    },
+    {
+      "name": "Document Folder Pack",
+      "revenue": "21937.32",
+      "cost": "9451.80",
+      "profit": "12485.52"
+    },
+    {
+      "name": "USB-C Cable",
+      "revenue": "18938.76",
+      "cost": "7641.60",
+      "profit": "11297.16"
+    },
+    {
+      "name": "Ballpoint Pen Box",
+      "revenue": "17236.13",
+      "cost": "6716.60",
+      "profit": "10519.53"
+    }
+  ],
+  "warnings": [
+    "Input profile assumes line-level revenue and cost in USD. Confirm business definitions before client use.",
+    "8 duplicate-looking rows retained; review the source.",
+    "Period comparisons unavailable until complete months are declared in the input profile."
+  ],
+  "observations": [
+    "USB-C Dock Pro: negative gross profit; review pricing and costs."
+  ]
+}

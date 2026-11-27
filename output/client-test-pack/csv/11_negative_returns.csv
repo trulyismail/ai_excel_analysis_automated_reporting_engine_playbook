@@ -1,0 +1,4 @@
+﻿Date,Product,Revenue,Cost,Quantity,Order ID
+2026-01-02,Notebook,100,60,10,R1
+2026-01-03,Notebook,-20,-12,-2,R2
+2026-01-04,Loss product,10,15,1,R3
